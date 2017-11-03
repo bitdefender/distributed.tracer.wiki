@@ -8,10 +8,13 @@ The system contains tools for _binary tracing_, _binary fuzzing_, _symbolic exec
 # Getting Started
 Information about Cardinal checkout and a short demo is provided in the following section.
 
-1. Checkout **Cardinal**
-* git clone https://github.com/teodor-stoenescu/distributed.tracer.git cardinal
-* cd cardinal
-* git submodule init && git submodule update --remote --recursive
+1. Checkout **Cardinal**  
+``` 
+git clone https://github.com/teodor-stoenescu/distributed.tracer.git cardinal
+cd cardinal
+git submodule init && git submodule update --remote --recursive
+cd -
+```
 
 Repository tree has the following layout:  
 - _cardinal_ 
@@ -26,4 +29,11 @@ Repository tree has the following layout:
        - _serial.tracer_ - wrapper system for River tracing engine 
        - _river.format_ - library that defines trace format, both in binary and text options
 
-2. Software Dependencies
+2. Checkout River LibFuzzer  
+```
+git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git fuzzer
+```
+3. Software Dependencies
+
+**Cardinal** setup requires some extra packages installation and tools setup.
+* MongoDB
