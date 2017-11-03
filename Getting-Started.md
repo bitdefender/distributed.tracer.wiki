@@ -102,6 +102,10 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys <key>
 # some other packages may be needed - init-system-helpers, socat
 sudo apt install esl-erlang rabbitmq-server
 ```
+* Pm2   
+```
+```   
+
 * Other packages
 ```
 sudo apt install cmake g++ unzip libc6-dev-i386 python python3
@@ -115,7 +119,10 @@ cd river.sdk
 # run and follow the instructions
 ./config.sh
 source ~/.profile
-./install.sh 0.1.8 # or [latest version](https://github.com/teodor-stoenescu/river.sdk/releases)
+```
+Look for river.sdk [latest version](https://github.com/teodor-stoenescu/river.sdk/releases).
+```
+./install.sh 0.1.8
 cd -
 ```
 6. Build serial.tracer
