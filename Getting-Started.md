@@ -14,13 +14,13 @@ Information about Cardinal checkout and a short demo is provided in the followin
 * git submodule init && git submodule update --remote --recursive
 
 Repository tree has the following layout:  
-cardinal  
-        _mongo.rabbit.bridge_ - tool based on [oplog](https://docs.mongodb.com/manual/core/replica-set-oplog/) that adds new tests and traced tests from mongo in corresponding RabbitMq queues  
-        _process.manager_ - tool based on pm2 that manages binary tracer processes, fuzzer processes, testcase analyzer processes and coverage analyzer processes  
-        _river.clang.ginfer_ - extention of [Orthrus](https://github.com/test-pipeline/orthrus) that produces the  initial corpus for testing each binary, using static analysis  
-        _river.genetic_ - distributed tool that analyzes binary traces and produces improved testcases using a genetic algorithm based on basic block costs  
-        _state.manager_ - tool that analyzes each binary traces and produces the control flow graph of each testcase execution  
-        _state.aggregator_ - tool that uses MapReduce to merge intermediate per trace control flow graphs into a per binary control flow graph  
-        _tracer.node_ - distributed tool that produces binary traces by executing testcases of the corresponding binary  
-            _node-river_ - [nodejs](https://nodejs.org/en/) stub for serial.tracer that sends input and output between nodejs tracer.node and C River library  
+_cardinal_  
+&nbsp;&nbsp;=>_mongo.rabbit.bridge_ - tool based on [oplog](https://docs.mongodb.com/manual/core/replica-set-oplog/) that adds new tests and traced tests from mongo in corresponding RabbitMq queues  
+&nbsp;&nbsp;=>_process.manager_ - tool based on pm2 that manages binary tracer processes, fuzzer processes, testcase analyzer processes and coverage analyzer processes  
+&nbsp;&nbsp;=>_river.clang.ginfer_ - extention of [Orthrus](https://github.com/test-pipeline/orthrus) that produces the  initial corpus for testing each binary, using static analysis  
+&nbsp;&nbsp;=>_river.genetic_ - distributed tool that analyzes binary traces and produces improved testcases using a genetic algorithm based on basic block costs  
+&nbsp;&nbsp;=>_state.manager_ - tool that analyzes each binary traces and produces the control flow graph of each testcase execution  
+&nbsp;&nbsp;=>_state.aggregator_ - tool that uses MapReduce to merge intermediate per trace control flow graphs into a per binary control flow graph  
+&nbsp;&nbsp;=>_tracer.node_ - distributed tool that produces binary traces by executing testcases of the corresponding binary  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=>_node-river_ - [nodejs](https://nodejs.org/en/) stub for serial.tracer that sends input and output between nodejs tracer.node and C River library  
           
