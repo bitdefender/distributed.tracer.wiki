@@ -15,7 +15,7 @@ Information about Cardinal checkout and a short demo is provided in the followin
 
 Repository tree has the following layout:  
 _cardinal_  
-&nbsp;&nbsp;=>_mongo.rabbit.bridge_ - tool based on [oplog](https://docs.mongodb.com/manual/core/replica-set-oplog/) that adds new tests and traced tests from mongo in         corresponding RabbitMq queues  
+&nbsp;&nbsp;=>_mongo.rabbit.bridge_ - tool based on [oplog](https://docs.mongodb.com/manual/core/replica-set-oplog/) that adds new tests and traced tests from mongo in corresponding RabbitMq queues  
 &nbsp;&nbsp;=>_process.manager_ - tool based on pm2 that manages binary tracer processes, fuzzer processes, testcase analyzer processes and coverage analyzer processes  
 &nbsp;&nbsp;=>_river.clang.ginfer_ - extention of [Orthrus](https://github.com/test-pipeline/orthrus) that produces the  initial corpus for testing each binary, using static analysis  
 &nbsp;&nbsp;=>_river.genetic_ - distributed tool that analyzes binary traces and produces improved testcases using a genetic algorithm based on basic block costs  
