@@ -36,7 +36,12 @@ Repository tree has the following layout:
 git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git fuzzer
 (cd fuzzer && git checkout libfuzzer-fast)
 ```
-3. Software Dependencies
+3. Setup Github API token  
+Follow instructions from [here](https://github.com/settings/tokens) to generate token  
+```
+echo 'export GITHUB_API_TOKEN=<your_github_api_token>' >> ~/.bashrc
+```
+4. Software Dependencies
 
 **Cardinal** setup requires some extra packages installation and tools setup.
 * NodeJs  
@@ -96,4 +101,37 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys <key>
 ## and then rerun apt update
 # some other packages may be needed - init-system-helpers, socat
 sudo apt install esl-erlang rabbitmq-server
+```
+* Other packages
+```
+sudo apt install cmake g++ unzip libc6-dev-i386 python python3
+```
+
+5. Setup river.sdk
+_river.sdk_ is a [repo](https://github.com/teodor-stoenescu/river.sdk) that contains all River libraries for binary tracing and symbolic execution   
+```
+git clone https://github.com/teodor-stoenescu/river.sdk.git
+cd river.sdk
+# run and follow the instructions
+./config.sh
+source ~/.profile
+./install.sh 0.1.8 # or [latest version](https://github.com/teodor-stoenescu/river.sdk/releases)
+cd -
+```
+6. Build serial.tracer
+```
+## add exports to bashrc
+echo export SIMPLETRACER_ROOT_PATH=$(readlink -f cardinal)/tracer.node/deps/node-river/serial.tracer >> ~/.bashrc
+echo 'export LD_LIBRARY_PATH=$SIMPLETRACER_ROOT_PATH/build-river-tools/lib:$RIVER_SDK_DIR/lin/lib:$LD_LIBRARY_PATH' >> ~/.bashrc
+##  build serial.tracer
+cd cardinal/tracer.node/deps/node-river/serial.tracer
+./scripts/clean_build.sh master
+cd -
+```
+
+7. Build tracer.node
+```
+cd cardinal/tracer.node
+npm install 
+cd -
 ```
