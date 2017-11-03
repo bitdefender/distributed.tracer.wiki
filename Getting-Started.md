@@ -13,6 +13,8 @@ Information about Cardinal checkout and a short demo is provided in the followin
 git clone https://github.com/teodor-stoenescu/distributed.tracer.git cardinal
 cd cardinal
 git submodule init && git submodule update --remote --recursive
+(cd tracer.node/deps/node-river && git submodule init && git submodule update --remote --recursive)
+(cd tracer.node/deps/node-river/serial.tracer && git submodule init && git submodule update --remote --recursive)
 cd -
 ```
 
@@ -32,8 +34,66 @@ Repository tree has the following layout:
 2. Checkout River LibFuzzer  
 ```
 git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git fuzzer
+(cd fuzzer && git checkout libfuzzer-fast)
 ```
 3. Software Dependencies
 
 **Cardinal** setup requires some extra packages installation and tools setup.
-* MongoDB
+* NodeJs  
+```
+## add i386 support
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt-get install libc6:i386 lib32stdc++-5-dev
+wget https://nodejs.org/dist/v7.1.0/node-v7.1.0-linux-x86.tar.xz
+tar xvf node-v7.1.0-linux-x86.tar.xz
+cd node-v7.1.0-linux-x86/
+echo 'export PATH=$PATH:/home/ubuntu/node-v7.1.0-linux-x86/bin' >> ~/.bashrc
+echo 'export LC_ALL="en_US.UTF-8"' >> ~/.bashrc
+source ~/.bashrc
+## test installation
+node
+```
+* MongoDB   
+```
+echo 'deb http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.2 multiverse' | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
+sudo apt update
+## if key is required, run:
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys <key>
+## and then rerun apt update
+sudo apt install mongodb-org mongodb-org-mongos mongodb-org-server mongodb-org-shell mongodb-org-tools
+
+## modify mongod configuration file, /etc/mongod.conf
+## mongo path
+storage:
+  dbPath: <mongod-path>
+## network interfaces
+ net:
+  port: 27017
+  bindIp: [127.0.0.1, <host ip>]
+## add:
+ replication:
+  replSetName: rs0
+  oplogSizeMB: 100
+
+# restart system
+sudo systemctl restart mongod
+# verify system:
+systemctl status mongod
+# set locale
+export LC_ALL=C
+
+# command-line connection to db
+mongo -u worker -p --authenticationDatabase=admin
+```
+* RabbitMq  
+```
+echo 'deb http://www.rabbitmq.com/debian/ testing main' | sudo tee /etc/apt/sources.list.d/rabbitmq.list
+echo 'deb https://packages.erlang-solutions.com/debian wheezy contrib' | sudo tee /etc/apt/sources.list.d/esl.list
+sudo apt update
+## if key is required, run:
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys <key>
+## and then rerun apt update
+# some other packages may be needed - init-system-helpers, socat
+sudo apt install esl-erlang rabbitmq-server
+```
