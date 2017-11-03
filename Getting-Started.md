@@ -76,11 +76,6 @@ storage:
  net:
   port: 27017
   bindIp: [127.0.0.1, <host ip>]
-## add:
- replication:
-  replSetName: rs0
-  oplogSizeMB: 100
-
 # restart system
 sudo systemctl restart mongod
 # verify system:
@@ -88,8 +83,26 @@ systemctl status mongod
 # set locale
 export LC_ALL=C
 
+#setup admin user
+mongo
+> db.createUser({user:"<user>", pwd:"<pass>", roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]});
+Ctrl + D
 # command-line connection to db
-mongo -u worker -p --authenticationDatabase=admin
+mongo -u <user> -p --authenticationDatabase=admin
+
+# setup replicaset in /etc/mongod.conf. add:
+ replication:
+  replSetName: rs0
+  oplogSizeMB: 100
+#restart mongod
+sudo systemctl restart mongod
+# configure replicaset
+mongo -u <user> -p --authenticationDatabase=admin
+> rs.initiate( {
+   _id : "rs0",
+   members: [ { _id : 0, host : "mongodb0.example.net:27017" } ]
+})
+> rs.conf();
 ```
 * RabbitMq  
 ```
@@ -101,9 +114,16 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys <key>
 ## and then rerun apt update
 # some other packages may be needed - init-system-helpers, socat
 sudo apt install esl-erlang rabbitmq-server
+# setup rabbitmq user via ui
+sudo rabbitmqctl add_user <user> <pass>
+sudo rabbitmqctl set_user_tags <user> administrator
+sudo rabbitmqctl set_permissions -p / <user> ".*" ".*" ".*"
 ```
 * Pm2   
 ```
+npm install pm2@latest -g
+# test installation
+pm2 list
 ```   
 
 * Other packages
@@ -111,7 +131,9 @@ sudo apt install esl-erlang rabbitmq-server
 sudo apt install cmake g++ unzip libc6-dev-i386 python python3
 ```
 
-5. Setup river.sdk
+5. Modify config.json accordingly
+
+6. Setup river.sdk
 _river.sdk_ is a [repo](https://github.com/teodor-stoenescu/river.sdk) that contains all River libraries for binary tracing and symbolic execution   
 ```
 git clone https://github.com/teodor-stoenescu/river.sdk.git
@@ -125,7 +147,7 @@ Look for river.sdk [latest version](https://github.com/teodor-stoenescu/river.sd
 ./install.sh 0.1.8
 cd -
 ```
-6. Build serial.tracer
+7. Build serial.tracer
 ```
 ## add exports to bashrc
 echo export SIMPLETRACER_ROOT_PATH=$(readlink -f cardinal)/tracer.node/deps/node-river/serial.tracer >> ~/.bashrc
@@ -136,9 +158,46 @@ cd cardinal/tracer.node/deps/node-river/serial.tracer
 cd -
 ```
 
-7. Build tracer.node
+8. Build tracer.node
 ```
 cd cardinal/tracer.node
 npm install 
+cd -
+```
+9. Build process.manager
+```
+cd process.manager
+npm install
+cd -
+```
+10. Build state.aggregator
+```
+cd state.aggregator
+npm install
+cd -
+```
+11. Build web ui
+```
+npm install -g angular-cli
+cd web.interface
+npm install
+cd -
+cd web.api
+npm install
+# generate certificates
+mkdir server/ssl && cd server/ssl
+openssl req -newkey rsa:2048 -new -nodes -keyout key.pem -out csr.pem
+openssl x509 -req -days 365 -in csr.pem -signkey key.pem -out server.crt
+mv key.pem server.key
+cd -
+# start webapi using pm2
+pm2 start server.js --name webapi -- -c ../config.json
+cd ..
+```
+12. Start mongo.rabbit.bridge
+```
+cd mongo.rabbit.bridge
+npm install
+pm2 start index.js --name mongo.rabbit.bridge -- -c ../config.json
 cd -
 ```
