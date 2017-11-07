@@ -36,6 +36,8 @@ Repository tree has the following layout:
 git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git fuzzer
 (cd fuzzer && git checkout libfuzzer-fast)
 ```
+Get clang as shown [here](https://llvm.org/docs/LibFuzzer.html#versions)  
+
 3. Setup Github API token  
 Follow instructions from [here](https://github.com/settings/tokens) to generate token  
 ```
@@ -128,7 +130,7 @@ pm2 list
 
 * Other packages
 ```
-sudo apt install cmake g++ unzip libc6-dev-i386 python python3
+sudo apt install cmake g++ unzip libc6-dev-i386 python python3 zip jq 
 ```
 
 5. Modify config.json accordingly
@@ -178,9 +180,10 @@ cd -
 ```
 11. Build web ui
 ```
-npm install -g angular-cli
+npm install -g @angular/cli
 cd web.interface
 npm install
+ng build
 cd -
 cd web.api
 npm install
@@ -201,3 +204,5 @@ npm install
 pm2 start index.js --name mongo.rabbit.bridge -- -c ../config.json
 cd -
 ```
+
+13. Upload executable and start analysis
