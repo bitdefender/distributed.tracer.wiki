@@ -244,12 +244,12 @@ cd -
 ```
 
 13. Upload executable and start analysis
+* upload executable using web api _/uploadexecutable_
+* upload initial corpus using _./scripts/setup-initial-corpus.sh_
+* generate fuzzer
 ```
-# upload executable using web api _/uploadexecutable_
-# upload initial corpus using _./scripts/setup-initial-corpus.sh_
-# generate fuzzer
 cd fuzzer
 ./river-scripts/build-all.sh <target-name>
 cd -
-# upload fuzzer using  _./scripts/upload-fuzzers.sh
 ```
+* upload fuzzer using  _./scripts/upload-fuzzers.sh_
