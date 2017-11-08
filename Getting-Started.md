@@ -8,7 +8,7 @@ The system contains tools for _binary tracing_, _binary fuzzing_, _symbolic exec
 # Getting Started
 Information about Cardinal checkout and a short demo is provided in the following section.
 
-1. Checkout **Cardinal**  
+### 1. Checkout **Cardinal**  
 ``` 
 git clone https://github.com/teodor-stoenescu/distributed.tracer.git cardinal
 cd cardinal
@@ -31,7 +31,7 @@ Repository tree has the following layout:
        - _serial.tracer_ - wrapper system for River tracing engine 
        - _river.format_ - library that defines trace format, both in binary and text options
 
-2. Checkout River LibFuzzer  
+### 2. Checkout River LibFuzzer  
 ```
 git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git fuzzer
 (cd fuzzer && git checkout libfuzzer-fast)
@@ -74,12 +74,12 @@ cd fuzzer
 cd -
 ```
 
-3. Setup Github API token  
+### 3. Setup Github API token  
 Follow instructions from [here](https://github.com/settings/tokens) to generate token  
 ```
 echo 'export GITHUB_API_TOKEN=<your_github_api_token>' >> ~/.bashrc
 ```
-4. Software Dependencies
+### 4. Software Dependencies
 
 **Cardinal** setup requires some extra packages installation and tools setup.
 * NodeJs  
@@ -172,9 +172,9 @@ pm2 list
 sudo apt install cmake g++ unzip libc6-dev-i386 python python3 zip jq pkg-config libtool
 ```
 
-5. Modify config.json accordingly
+### 5. Modify config.json accordingly
 
-6. Setup river.sdk
+### 6. Setup river.sdk
 _river.sdk_ is a [repo](https://github.com/teodor-stoenescu/river.sdk) that contains all River libraries for binary tracing and symbolic execution   
 ```
 git clone https://github.com/teodor-stoenescu/river.sdk.git
@@ -188,7 +188,7 @@ Look for river.sdk [latest version](https://github.com/teodor-stoenescu/river.sd
 ./install.sh 0.1.8
 cd -
 ```
-7. Build serial.tracer
+### 7. Build serial.tracer
 ```
 ## add exports to bashrc
 echo export SIMPLETRACER_ROOT_PATH=$(readlink -f cardinal)/tracer.node/deps/node-river/serial.tracer >> ~/.bashrc
@@ -199,25 +199,25 @@ cd cardinal/tracer.node/deps/node-river/serial.tracer
 cd -
 ```
 
-8. Build tracer.node
+### 8. Build tracer.node
 ```
 cd cardinal/tracer.node
 npm install 
 cd -
 ```
-9. Build process.manager
+### 9. Build process.manager
 ```
 cd process.manager
 npm install
 cd -
 ```
-10. Build state.aggregator
+### 10. Build state.aggregator
 ```
 cd state.aggregator
 npm install
 cd -
 ```
-11. Build web ui
+### 11. Build web ui
 ```
 npm install -g @angular/cli
 cd web.interface
@@ -236,7 +236,7 @@ cd -
 pm2 start server.js --name webapi -- -c ../config.json
 cd ..
 ```
-12. Start mongo.rabbit.bridge
+### 12. Start mongo.rabbit.bridge
 ```
 cd mongo.rabbit.bridge
 npm install
@@ -244,7 +244,7 @@ pm2 start index.js --name mongo.rabbit.bridge -- -c ../config.json
 cd -
 ```
 
-13. Upload executable and start analysis
+#### 13. Upload executable and start analysis
 * upload executable using web api _/uploadexecutable_
 * upload initial corpus using _./scripts/setup-initial-corpus.sh_
 * generate fuzzer
@@ -255,4 +255,4 @@ cd -
 ```
 * upload fuzzer using  _./scripts/upload-fuzzers.sh_
 
-## Check [Developer's Guide](https://github.com/teodor-stoenescu/distributed.tracer/wiki/Developer's-Guide) for demo and extra tools information
+### Check [Developer's Guide](https://github.com/teodor-stoenescu/distributed.tracer/wiki/Developer's-Guide) for demo and extra tools information
