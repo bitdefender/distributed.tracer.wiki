@@ -254,3 +254,5 @@ cd fuzzer
 cd -
 ```
 * upload fuzzer using  _./scripts/upload-fuzzers.sh_
+
+## Check [Developer's Guide](https://github.com/teodor-stoenescu/distributed.tracer/wiki/Developer's-Guide) for demo and extra tools information
