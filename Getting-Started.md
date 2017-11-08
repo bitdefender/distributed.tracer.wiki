@@ -244,7 +244,7 @@ pm2 start index.js --name mongo.rabbit.bridge -- -c ../config.json
 cd -
 ```
 
-#### 13. Upload executable and start analysis
+### 13. Upload executable and start analysis
 * upload executable using web api _/uploadexecutable_
 * upload initial corpus using _./scripts/setup-initial-corpus.sh_
 * generate fuzzer
@@ -255,4 +255,4 @@ cd -
 ```
 * upload fuzzer using  _./scripts/upload-fuzzers.sh_
 
-### Check [Developer's Guide](https://github.com/teodor-stoenescu/distributed.tracer/wiki/Developer's-Guide) for demo and extra tools information
+### 14. Check [Developer's Guide](https://github.com/teodor-stoenescu/distributed.tracer/wiki/Developer's-Guide) for demo and extra tools information
