@@ -61,3 +61,6 @@ New tests that are not traced are introduced in rabbit _newtests_ queues. tracer
 This component contains the river tracer, the symbolic execution engine, and many other components that allow tracing in-process or external target programs. More information about it is found in the corresponding repo. The output format for each trace, either simple or annotated, is shown in [simpletracer](https://github.com/teodor-stoenescu/simpletracer).
   
 To build and test simpletracer, follow the instructions from [here](https://github.com/teodor-stoenescu/simpletracer/blob/master/README.md).
+
+### process manager
+Process manager is a Cardinal component that handles all Cardinal running tools. [processes.json](https://github.com/teodor-stoenescu/distributed.tracer/blob/master/process.manager/processes.json). See the configuration of existing tools. To use it, see the usage instructions [here](https://github.com/teodor-stoenescu/distributed.tracer/blob/master/process.manager/README.md).
