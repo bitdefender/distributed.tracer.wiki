@@ -51,3 +51,6 @@ To retrieve a new trace from mongo, river.genetic listens to a rabbit queue wher
 Traces are parsed in [EvalFunctors.processDataStream](https://github.com/teodor-stoenescu/distributed.tracer/blob/master/river.genetic/genetic_code/functors.py#L48). The information produced by each trace shows each executed basic block along with specific information, as: module, offset, cost, jump type(imm, reg, mem), jump instuction(ret, jmp, jxx, call, syscall), number of instructions, (module, offset) for taken branch and (module, offset) for not taken branch.  
   
 _Taken branch_ is considered the basic block the follows in case the jump condition evaluates to true. The _not taken branch_ is the one the follows if the condition evaluates to false.
+  
+### tracer.node development guide
+Tracer.node is a Cardinal component that traces each untraced test from mongo _tests_<executable-id>_ database.
