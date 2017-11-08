@@ -53,4 +53,4 @@ Traces are parsed in [EvalFunctors.processDataStream](https://github.com/teodor-
 _Taken branch_ is considered the basic block the follows in case the jump condition evaluates to true. The _not taken branch_ is the one the follows if the condition evaluates to false.
   
 ### tracer.node development guide
-Tracer.node is a Cardinal component that traces each untraced test from mongo tests_<executable-id> database.
+Tracer.node is a Cardinal component that traces each untraced test from mongo _tests\_\<executable-id\>_ database.
