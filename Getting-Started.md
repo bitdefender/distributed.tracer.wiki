@@ -36,7 +36,8 @@ Repository tree has the following layout:
 git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git fuzzer
 (cd fuzzer && git checkout libfuzzer-fast)
 ```
-Get clang as shown [here](https://llvm.org/docs/LibFuzzer.html#versions)  
+Get clang as shown [here](https://llvm.org/docs/LibFuzzer.html#versions).  
+Configure _mongoc_, _libbson_ and _mongocxx_ for libfuzzer mongo option.  
 ```
 # get mongocxx
 git clone https://github.com/mongodb/mongo-cxx-driver.git     --branch releases/stable --depth 1
