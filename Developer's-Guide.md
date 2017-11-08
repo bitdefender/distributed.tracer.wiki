@@ -36,7 +36,7 @@ For Cardinal integration, river.genetic has three extra command-line parameters:
 ```
 The configuration file contains information about database connection and layout and also rabbit queues connection and layout. Each river.genetic process can run for one single executable, so the executable id stored in mongo must be passed.  
   
-River.genetic analyzes executable traces that are produced by tracer.node and stored in the _trace\_\<executable-id\> database. They are stored using mongo gridfs, each file representing a single trace.   
+River.genetic analyzes executable traces that are produced by tracer.node and stored in the _trace\_\<executable-id\>_ database. They are stored using mongo gridfs, each file representing a single trace.   
 ```
 > db.trace_<executable-id>.files.findOne();
 ```
