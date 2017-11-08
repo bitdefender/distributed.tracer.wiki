@@ -19,8 +19,20 @@ To connect to Mongo, use:
 ```
 mongo -u <user> -p --authenticationDatabase=admin
 ```
+Cardinal input is represented by target programs that are analyzed with static and dynamic tools. Target programs are named _executables_.  
 Each Cardinal executable is stored in mongo _executables_ database. Explore the layout:
 ```
 > db.executables.findOne();
 ```
-
+In each Cardinal tool, executables are referenced via their mongo id.
+```
+db.executables.findOne({}, {_id:1});
+```
+For Cardinal integration, river.genetic has three extra command-line parameters:
+```
+--config <config-path>
+--driver [0|1]
+--executableId <executable-id>
+```
+The configuration file contains information about database connection and layout and also rabbit queues connection and layout.  
+Each river.genetic process can run for one single executable, so the executable id stored in mongo must be passed.  
