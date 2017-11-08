@@ -37,6 +37,41 @@ git clone https://<bitbucket-handle>@bitbucket.org/symexec/river-libfuzzer.git f
 (cd fuzzer && git checkout libfuzzer-fast)
 ```
 Get clang as shown [here](https://llvm.org/docs/LibFuzzer.html#versions)  
+```
+# get mongocxx
+git clone https://github.com/mongodb/mongo-cxx-driver.git     --branch releases/stable --depth 1
+# install mongo-c
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.6.0/mongo-c-driver-1.6.0.tar.gz
+tar xvf mongo-c-driver-1.6.0.tar.gz && cd mongo-c-driver-1.6.0/
+sudo apt install libsasl2-dev:i386 libssl-dev:i386
+mkdir build; cd build
+cmake -DCMAKE_CXX_FLAGS=-m32 -DCMAKE_C_FLAGS=-m32 -DENABLE_SSL=OPENSSL -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local  ..
+cmake --build .; sudo make install
+cd -
+# install libbson
+wget https://github.com/mongodb/libbson/releases/download/1.6.1/libbson-1.6.1.tar.gz
+tar xvf libbson-1.6.1.tar.gz; cd libbson-1.6.1
+# install dependencies
+sudo apt install automake1.11 automake
+# fix automake error with a symlink from existing automake to the required one
+./configure --prefix=/usr/local
+make CFLAGS=-m32 LDFLAGS=-m32
+sudo make install
+cd -
+# install mongo-cxx
+cd mongo-cxx-driver/; mkdir build; cd build
+cmake -DCMAKE_CXX_FLAGS=-m32 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local  ..
+sudo make EP_mnmlstc_core; make; sudo make install
+echo "export LD_LIBRARY_PATH=/usr/local/lib/" >> ~/.bashrc; source ~/.bashrc
+cd -
+```
+Test installation by building a fuzzer and running it:   
+```
+cd fuzzer
+./river-scripts/build-all.sh <target-name>
+../build/target-<target-name>-build/fuzzer
+cd -
+```
 
 3. Setup Github API token  
 Follow instructions from [here](https://github.com/settings/tokens) to generate token  
@@ -120,6 +155,9 @@ sudo apt install esl-erlang rabbitmq-server
 sudo rabbitmqctl add_user <user> <pass>
 sudo rabbitmqctl set_user_tags <user> administrator
 sudo rabbitmqctl set_permissions -p / <user> ".*" ".*" ".*"
+
+# enable web ui
+sudo rabbitmq-plugins enable rabbitmq_management
 ```
 * Pm2   
 ```
@@ -130,7 +168,7 @@ pm2 list
 
 * Other packages
 ```
-sudo apt install cmake g++ unzip libc6-dev-i386 python python3 zip jq 
+sudo apt install cmake g++ unzip libc6-dev-i386 python python3 zip jq pkg-config libtool
 ```
 
 5. Modify config.json accordingly
@@ -206,3 +244,12 @@ cd -
 ```
 
 13. Upload executable and start analysis
+```
+# upload executable using web api _/uploadexecutable_
+# upload initial corpus using _./scripts/setup-initial-corpus.sh_
+# generate fuzzer
+cd fuzzer
+./river-scripts/build-all.sh <target-name>
+cd -
+# upload fuzzer using  _./scripts/upload-fuzzers.sh
+```
