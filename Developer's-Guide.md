@@ -53,4 +53,11 @@ Traces are parsed in [EvalFunctors.processDataStream](https://github.com/teodor-
 _Taken branch_ is considered the basic block the follows in case the jump condition evaluates to true. The _not taken branch_ is the one the follows if the condition evaluates to false.
   
 ### tracer.node development guide
-Tracer.node is a Cardinal component that traces each untraced test from mongo _tests\_\<executable-id\>_ database.
+Tracer.node is a Cardinal component that traces each untraced test from mongo _tests\_\<executable-id\>_ database.   Each tracer process works per executable, thus the executable id must be passed as parameter to each tracer.node process.  
+  
+New tests that are not traced are introduced in rabbit _newtests_ queues. tracer.node listens to the corresponding queue. Each test is traced using a core tracer composed from river.sdk and node-river, that handles the communication between core river tracer and nodejs distributed component. The tracer has two running modes, _simple_ and _annotated_. The annotated tracer handles the data flow analysis for each test. The analysis is logged in corresponding trace in a separate format.
+
+### river.sdk
+This component contains the river tracer, the symbolic execution engine, and many other components that allow tracing in-process or external target programs. More information about it is found in the corresponding repo. The output format for each trace, either simple or annotated, is shown in [simpletracer](https://github.com/teodor-stoenescu/simpletracer).
+  
+To build and test simpletracer, follow the instructions from [here](https://github.com/teodor-stoenescu/simpletracer/blob/master/README.md).
